@@ -143,7 +143,14 @@ if submitted:
         ]
     )
 
-    prediction = model.predict(car[features])[0]
+    prediction = float(model.predict(car[features])[0])
+
+    if prediction < 0:
+        st.warning(
+            "Модель получила отрицательное значение, "
+            "поэтому стоимость ограничена нулём."
+        )
+        prediction = 0.0
 
     st.metric(
         "Предсказанная стоимость",
